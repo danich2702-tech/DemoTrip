@@ -15,7 +15,7 @@ jobs:
       - name: Build unsigned app
         run: |
           xcodebuild -project DemoTrip.xcodeproj \
-            -scheme DemoTrip \
+           -target DemoTrip \
             -configuration Release \
             -sdk iphoneos \
             CODE_SIGNING_ALLOWED=NO \
