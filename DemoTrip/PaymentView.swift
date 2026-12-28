@@ -86,9 +86,10 @@ struct PaymentView: View {
                         infoRow(label: "Сумма", value: "42 ₽")
                         infoRow(label: "Комиссия", value: "0 ₽")
                         infoRow(
-                            label: "Назначение платежа",
-                            value: "Оплата поездки от 28.12.2026 13:44, Автобус 59"
-                        )
+    label: "Назначение платежа",
+    value: "Оплата поездки от \(currentPaymentDate), Автобус 65"
+)
+
 
                         // Предупреждение о кэшбэке
                         HStack(alignment: .top, spacing: 14) {
@@ -147,5 +148,10 @@ struct PaymentView: View {
                 .font(.system(size: 17))
                 .foregroundColor(.white)
         }
+    }
+    private var currentPaymentDate: String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "dd.MM.yyyy HH:mm"
+        return formatter.string(from: Date())
     }
 }
