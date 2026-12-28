@@ -1,0 +1,21 @@
+workflows:
+  ios-workflow:
+    name: Build DemoTrip IPA
+    instance_type: mac_mini_m2
+    scripts:
+      - name: Build unsigned app
+        script: |
+          xcodebuild -project DemoTrip.xcodeproj \
+            -target DemoTrip \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            BUILD_DIR=build
+      - name: Package IPA
+        script: |
+          mkdir -p Payload
+          cp -r build/Release-iphoneos/DemoTrip.app Payload/
+          zip -r DemoTrip.ipa Payload
+    artifacts:
+      - DemoTrip.ipa
