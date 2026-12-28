@@ -70,6 +70,27 @@ struct ReceiptView: View {
 }
 
 struct ReceiptCardContent: View {
+    let date: Date = Date()
+
+    private var formedMskString: String {
+        let f = DateFormatter()
+        f.timeZone = TimeZone(identifier: "Europe/Moscow")
+        f.dateFormat = "dd.MM.yyyy HH:mm"
+        return "\(f.string(from: date)) мск"
+    }
+
+    private var dateTimeString: String {
+        let f = DateFormatter()
+        f.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        return f.string(from: date)
+    }
+
+    private var shortDateString: String {
+        let f = DateFormatter()
+        f.dateFormat = "dd.MM.yy"
+        return f.string(from: date)
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             // Шапка: логотип А и дата формирования
@@ -88,7 +109,7 @@ struct ReceiptCardContent: View {
 
                 VStack(alignment: .trailing, spacing: 2) {
                     Text("Сформирована")
-                    Text("28.12.2026 11:43 мск")
+                    Text(formedMskString)
                 }
                 .font(.system(size: 10))
                 .foregroundColor(Color(white: 0.55))
@@ -103,7 +124,7 @@ struct ReceiptCardContent: View {
             HStack(alignment: .top, spacing: 14) {
                 VStack(alignment: .leading, spacing: 11) {
                     receiptField("Сумма перевода", "42.00 RUR")
-                    receiptField("Дата и время", "2026-12-26 19:01:24")
+                    receiptField("Дата и время", dateTimeString)
                     receiptField("Получатель", "Транспорт")
                     receiptField("Отправитель", "Щелкунов Данил Витальевич")
                     receiptField("Статус", "Выполнен")
@@ -115,7 +136,7 @@ struct ReceiptCardContent: View {
                     receiptField("Счет списания", "40817810405900242576")
                     receiptField(
                         "Наименование операции",
-                        "220015++++++1636\n40724778\\RU\\Ekaterinburg\\TRANSPORT TPP\n28.12.26 26.12.26    42.00 RUR MCC4131"
+                        "220015++++++1636\n40724778\\RU\\Ekaterinburg\\TRANSPORT TPP\n\(shortDateString) \(shortDateString)    42.00 RUR MCC4131"
                     )
                     receiptField("Код торговой точки", "MCC 4131")
                 }
